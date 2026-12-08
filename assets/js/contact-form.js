@@ -66,10 +66,24 @@
         label.classList.toggle("req", isProject);
       });
     }
+    function updateContactMethod() {
+      if (!form.elements.contactMethod) return;
+      var required = form.elements.contactMethod.value === "Telephone";
+      form.elements.phone.required = required;
+      var label = form.querySelector("[data-phone-required]");
+      label.textContent = required ? "*" : "(optional)";
+      label.classList.toggle("req", required);
+    }
     if (category) {
-      var requestedCategory = new URLSearchParams(location.search).get("category");
+      var params = new URLSearchParams(location.search);
+      var requestedCategory = params.get("category");
       if (Array.prototype.some.call(category.options, function (option) { return option.value === requestedCategory; })) category.value = requestedCategory;
+      var requestedService = params.get("service");
+      form.querySelectorAll('input[name="services"][data-service]').forEach(function (input) {
+        if (input.dataset.service === requestedService) input.checked = true;
+      });
       updateEnquiryCategory();
+      updateContactMethod();
     }
     var endpoint = form.getAttribute("data-endpoint").trim();
     var validEndpoint = false;
@@ -207,6 +221,10 @@
       if (form.elements.projectLocation.closest(".field").classList.contains("has-error")) validateField("projectLocation");
       if (services.classList.contains("has-error")) validateServices();
     });
+    if (form.elements.contactMethod) form.elements.contactMethod.addEventListener("change", function () {
+      updateContactMethod();
+      if (form.elements.phone.closest(".field").classList.contains("has-error")) validateField("phone");
+    });
     if (services) services.addEventListener("change", function () { if (services.classList.contains("has-error")) validateServices(); });
     privacy.addEventListener("change", function () { if (privacy.closest(".field").classList.contains("has-error")) validatePrivacy(); });
     form.querySelectorAll("[data-next]").forEach(function (button) {
@@ -252,6 +270,7 @@
           form.reset();
           updateOther();
           updateEnquiryCategory();
+          updateContactMethod();
           if (steps.length) showStep(0, false);
           showResult("success", form.getAttribute("data-success"));
         })

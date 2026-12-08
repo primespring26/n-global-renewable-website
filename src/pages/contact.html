@@ -26,6 +26,12 @@
     </div>
   </section>
 
+  <nav class="contact-quick" aria-label="Quick contact">
+    <a href="{{phoneHref}}">{{icon:phone}} Call</a>
+    <a href="{{emailHref}}">{{icon:mail}} Email</a>
+    <a href="#enquiry">{{icon:arrow}} Make an enquiry</a>
+  </nav>
+
   <section class="contact-summary" aria-label="Contact information">
     <div class="container contact-summary-grid">
       <article class="contact-summary-item">{{icon:phone}}<div><h2>Speak to Our Team</h2><p><a href="{{phoneHref}}">{{phone}}</a></p><p><a class="contact-summary-email" href="{{emailHref}}">{{icon:mail}}{{email}}</a></p></div></article>
@@ -65,7 +71,7 @@
                   <div class="field"><label for="company">Company name <span class="req">*</span></label><input type="text" id="company" name="company" autocomplete="organization" required aria-describedby="company-error"><p class="error" id="company-error">{{icon:alert}}<span class="error-text"></span></p></div>
                   <div class="field"><label for="jobTitle">Job title (optional)</label><input type="text" id="jobTitle" name="jobTitle" autocomplete="organization-title"></div>
                   <div class="field"><label for="email">Business email address <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error"><p class="error" id="email-error">{{icon:alert}}<span class="error-text"></span></p></div>
-                  <div class="field"><label for="phone">Telephone number <span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error"><p class="error" id="phone-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="phone">Telephone number <span data-phone-required>(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" aria-describedby="phone-error"><p class="error" id="phone-error">{{icon:alert}}<span class="error-text"></span></p></div>
                   <div class="field"><label for="organisationType">Organisation type (optional)</label><select id="organisationType" name="organisationType"><option value="">Please select</option><option>EPC Contractor</option><option>Renewable Energy Developer</option><option>Principal Contractor</option><option>Construction Contractor</option><option>Infrastructure Contractor</option><option>Project Management Organisation</option><option>Other</option></select></div>
                   <div class="field" id="organisation-other-field" hidden><label for="organisationOther">Please specify organisation type <span class="req">*</span></label><input type="text" id="organisationOther" name="organisationOther" disabled aria-describedby="organisationOther-error"><p class="error" id="organisationOther-error">{{icon:alert}}<span class="error-text"></span></p></div>
                   <div class="field"><label for="contactMethod">Preferred contact method (optional)</label><select id="contactMethod" name="contactMethod"><option value="">Please select</option><option>Telephone</option><option>Email</option></select></div>
@@ -78,11 +84,11 @@
                   <div class="field" data-services-field>
                     <fieldset class="field" aria-describedby="services-hint services-error"><legend>Services required <span class="req" data-services-required>*</span> <span class="hint" id="services-hint">Select all that apply.</span></legend>
                       <div class="checkbox-grid">
-                        <label class="check-option"><input type="checkbox" name="services" value="Solar Farm Surveying, Setting-Out &amp; Flag Staking">Solar Farm Surveying, Setting-Out &amp; Flag Staking</label>
-                        <label class="check-option"><input type="checkbox" name="services" value="Solar Piling &amp; Foundation Installation">Solar Piling &amp; Foundation Installation</label>
-                        <label class="check-option"><input type="checkbox" name="services" value="Civil Engineering &amp; Groundworks">Civil Engineering &amp; Groundworks</label>
-                        <label class="check-option"><input type="checkbox" name="services" value="Solar Mechanical Installation">Solar Mechanical Installation</label>
-                        <label class="check-option"><input type="checkbox" name="services" value="LV &amp; MV Electrical Installation">LV &amp; MV Electrical Installation</label>
+                        <label class="check-option"><input type="checkbox" name="services" data-service="surveying-setting-out" value="Solar Farm Surveying, Setting-Out &amp; Flag Staking">Solar Farm Surveying, Setting-Out &amp; Flag Staking</label>
+                        <label class="check-option"><input type="checkbox" name="services" data-service="solar-piling" value="Solar Piling &amp; Foundation Installation">Solar Piling &amp; Foundation Installation</label>
+                        <label class="check-option"><input type="checkbox" name="services" data-service="civil-groundworks" value="Civil Engineering &amp; Groundworks">Civil Engineering &amp; Groundworks</label>
+                        <label class="check-option"><input type="checkbox" name="services" data-service="mechanical-installation" value="Solar Mechanical Installation">Solar Mechanical Installation</label>
+                        <label class="check-option"><input type="checkbox" name="services" data-service="electrical-installation" value="LV &amp; MV Electrical Installation">LV &amp; MV Electrical Installation</label>
                         <label class="check-option"><input type="checkbox" name="services" value="Not yet confirmed">Not yet confirmed</label>
                       </div>
                     </fieldset><p class="error" id="services-error">{{icon:alert}}<span class="error-text"></span></p>
@@ -128,14 +134,7 @@
           </div>
         </div>
         <aside class="contact-support">
-          <div class="contact-support-photo"><img src="{{root}}assets/images/about-industry-partnerships-768.webp" srcset="{{root}}assets/images/about-industry-partnerships-768.webp 768w, {{root}}assets/images/about-industry-partnerships.webp 1024w" sizes="(max-width: 900px) 100vw, 35vw" alt="Construction professionals discussing solar project plans together" width="1024" height="768" loading="lazy" decoding="async"></div>
-          <h2>Working Together for Renewable Energy</h2>
-          <ul class="contact-support-list">
-            <li>{{icon:check}}<span>UK-wide solar construction focus.</span></li>
-            <li>{{icon:check}}<span>Coordinated specialist construction support.</span></li>
-            <li>{{icon:check}}<span>Safety and quality-led approach.</span></li>
-          </ul>
-          <div class="contact-direct"><h3>Prefer to speak directly?</h3><a href="{{phoneHref}}">{{icon:phone}} {{phone}}</a></div>
+          <div class="contact-direct"><h3>Prefer to speak directly?</h3><a href="{{phoneHref}}">{{icon:phone}} {{phone}}</a><p><a href="{{emailHref}}">{{icon:mail}} {{email}}</a></p></div>
         </aside>
       </div>
     </div>
@@ -146,7 +145,6 @@
       <div><p class="eyebrow">Our Location</p><h2 id="location-heading">Company Contact Address</h2><address>N Global Renewable Ltd<br>{{address}}<br>United Kingdom</address></div>
       <div class="contact-map"><p>{{icon:pin}}<span>View the company contact address on Google Maps. Maps are opened only when you choose a link.</span></p><div class="btn-row">
         <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=AACSL+Accountants+House%2C+Unit+9%2C+Astra+Centre%2C+Edinburgh+Way%2C+Harlow%2C+Essex+CM20+2BN%2C+United+Kingdom" target="_blank" rel="noopener noreferrer">View on Map {{icon:external}}<span class="visually-hidden"> (opens in a new tab)</span></a>
-        <a class="btn btn--navy" href="https://www.google.com/maps/dir/?api=1&amp;destination=AACSL+Accountants+House%2C+Unit+9%2C+Astra+Centre%2C+Edinburgh+Way%2C+Harlow%2C+Essex+CM20+2BN%2C+United+Kingdom" target="_blank" rel="noopener noreferrer">Get Directions {{icon:external}}<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div></div>
     </div>
   </section>

@@ -97,8 +97,8 @@ function cta(r) {
       <div class="container cta-inner reveal">
         <div>
           <p class="eyebrow">Discuss your project</p>
-          <h2 id="cta-heading">From the First Survey Marker to the Final Installation — <em>Let's Build the Future of Sustainable Energy Together.</em></h2>
-          <p>Discuss your upcoming solar construction project with N Global Renewable Ltd and explore how we can support your project delivery requirements.</p>
+          <h2 id="cta-heading">Let's Build Your Solar Project Together.</h2>
+          <p>Discuss your solar construction requirements with our team.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn--primary" href="${r}contact.html#enquiry">Discuss Your Project ${icon("arrow")}</a>
@@ -289,14 +289,16 @@ function serviceCards(r, list = services, headingLevel = "h3") {
         </article>`).join("");
 }
 
-function servicesCta(r) {
+function servicesCta(r, service = null) {
+  const href = service ? `${r}contact.html?service=${encodeURIComponent(service.slug)}#enquiry` : `${r}contact.html#enquiry`;
+  const label = service?.core ? "Discuss piling and foundations" : "Discuss Your Project";
   return `<div class="services-cta reveal">
         <div class="services-cta-text">
           <h3>Let's Build Your Next Solar Project Together</h3>
           <p>From the first survey marker to the final installation, explore how N Global Renewable Ltd can support your utility-scale solar construction requirements.</p>
         </div>
         <div class="services-cta-actions">
-          <a class="btn btn--primary" href="${r}contact.html#enquiry">Discuss Your Project ${icon("arrow")}</a>
+          <a class="btn btn--primary" href="${href}">${label} ${icon("arrow")}</a>
           <a class="btn btn--ghost-light" href="${C.phoneHref}">${icon("phone")} Call ${C.phoneDisplay}</a>
         </div>
       </div>`;
@@ -377,13 +379,19 @@ function servicePage(s, i) {
       url: pageUrl(`services/${s.slug}.html`),
     },
   };
-  const scope = s.scope.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("\n              ");
+  const scopeList = (items) => `<ul class="scope-list reveal-stagger">${items.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("")}</ul>`;
+  const scope = s.slug === "civil-groundworks"
+    ? [["Route Preparation", [s.scope[1], s.scope[5]]], ["Trenching", [s.scope[0], s.scope[2]]], ["Reinstatement", [s.scope[3], s.scope[4]]]]
+      .map(([heading, items]) => `<h3>${heading}</h3>${scopeList(items)}`).join("")
+    : scopeList(s.scope);
   const quality = s.quality.map((x) => `<li>${icon("check")}<span>${esc(x)}</span></li>`).join("\n            ");
   const related = s.related.map((slug) => services.find((o) => o.slug === slug));
   const side = services.map((o) => `<li><a href="${r}services/${o.slug}.html"${o.slug === s.slug ? ' aria-current="page"' : ""}>${esc(o.title)} ${icon("arrow")}</a></li>`).join("\n                ");
+  const enquiryHref = `${r}contact.html?service=${encodeURIComponent(s.slug)}#enquiry`;
+  const enquiryLabel = s.core ? "Discuss piling and foundations" : "Discuss this service";
   const body = `
-  <section class="page-hero">
-    <div class="hero-media">${servicePhoto(r, s, { alt: "", sizes: "100vw", lazy: false })}</div>
+  <section class="page-hero service-detail-hero service-detail-hero--${esc(s.slug)}">
+    <div class="hero-media">${servicePhoto(r, s, { sizes: "100vw", lazy: false, cls: s.imageFocus || "" })}</div>
     <div class="container">
       <div class="page-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -397,6 +405,7 @@ function servicePage(s, i) {
         <h1>${esc(s.title)}</h1>
         <p class="tagline">${esc(s.tagline)}</p>
         <p>${esc(s.intro)}</p>
+        <a class="btn btn--primary service-hero-enquiry" href="${enquiryHref}">${enquiryLabel} ${icon("arrow")}</a>
       </div>
     </div>
   </section>
@@ -410,16 +419,13 @@ function servicePage(s, i) {
 
         <div class="service-block reveal">
           <h2>${esc(s.tagline)}</h2>
-          <p class="lead">${esc(s.intro)}</p>
           <p>${esc(s.why)}</p>
         </div>
 
         <div class="service-block">
           <h2 class="reveal">Planned Scope of Works</h2>
           <p class="reveal">${esc(s.listHeading)}</p>
-          <ul class="scope-list reveal-stagger">
-              ${scope}
-          </ul>
+          ${scope}
         </div>
 
         <div class="service-block reveal">
@@ -443,7 +449,7 @@ function servicePage(s, i) {
         <div class="side-box">
           <h2>Discuss this service</h2>
           <p>Planning a utility-scale solar project? Talk to us about how we can support your programme.</p>
-          <a class="btn btn--primary" href="${r}contact.html#enquiry">Discuss Your Project ${icon("arrow")}</a>
+          <a class="btn btn--primary" href="${enquiryHref}">${enquiryLabel} ${icon("arrow")}</a>
           <a class="btn btn--ghost-light" href="${C.phoneHref}">${icon("phone")} ${C.phoneDisplay}</a>
         </div>
         <div class="side-box side-box--light">
@@ -465,7 +471,7 @@ function servicePage(s, i) {
       </div>
       <div class="service-grid service-grid--related reveal-stagger">${serviceCards(r, related)}
       </div>
-      ${servicesCta(r)}
+      ${servicesCta(r, s)}
     </div>
   </section>
 `;

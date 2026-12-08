@@ -49,7 +49,7 @@ export const services = [
     category: "Foundations & Piling",
     dropdown: "Our core service: pile driving and foundations",
     workflow: "Steel piles installed to line, level and verticality tolerances.",
-    intro: "Solar piling is the primary focus of our construction operations.",
+    intro: "Solar piling and foundation installation are our core construction focus.",
     why: "Foundations set the standard for everything that follows. Our ambition is to deliver solar piling that is planned, controlled and recorded, so that mounting structures can be installed on accurately positioned, correctly levelled piles with clear documentation for handover.",
     listHeading: "Our planned services include:",
     scope: [
@@ -143,7 +143,7 @@ export const services = [
     category: "Electrical Infrastructure",
     dropdown: "Cabling, terminations and testing support",
     workflow: "Cabling, terminations and connections via authorised specialists.",
-    intro: "Electrical installation connects every part of the array to the wider network.",
+    intro: "Electrical installation support is coordinated through competent and appropriately authorised specialist subcontractors.",
     why: "Electrical works demand competence, authorisation and rigorous safety control. We aim to coordinate specialist electrical subcontractors within the wider construction programme so that cable installation, terminations and testing support are delivered safely and documented clearly.",
     listHeading: "Through competent and appropriately authorised specialist electrical subcontractors, our planned services include:",
     scope: [

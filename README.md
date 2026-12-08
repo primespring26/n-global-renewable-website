@@ -98,6 +98,8 @@ To connect an approved service (e.g. Formspree, Basin or a company API) once it 
 - set the repository variable **`FORM_ENDPOINT`** (Settings → Secrets and variables → Actions → Variables) to an approved HTTPS endpoint;
 - both forms (project enquiry and call-back request) post to this endpoint as `multipart/form-data` with `Accept: application/json`, and include a `formType` field (`project-enquiry` or `call-back`);
 - project enquiries include an editable `enquiryCategory` (`project`, `partnership`, `epc`, `developer` or `specialist`); partnership categories do not require a project location or service selection;
+- service detail links use `?service=<service-slug>#enquiry` to preselect an editable service checkbox; audience links use `?category=<category>#enquiry`. Direct contact links leave the visitor free to choose;
+- project enquiry telephone numbers are optional unless telephone is selected as the preferred contact method; callback requests always require a telephone number;
 - the build adds the endpoint's origin to the Content Security Policy automatically;
 - the endpoint must return a successful HTTP status and JSON containing `"success": true` only after accepting the submission; adapt the integration if the selected Freeform service uses a different response contract;
 - test both enquiry types, spam protection, privacy arrangements, failure handling and actual email delivery before launch. Update the Privacy Policy to name the provider. Only after approval and testing, set **`FORM_ENABLED`** to `true` and rebuild/redeploy.
