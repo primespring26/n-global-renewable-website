@@ -32,7 +32,13 @@ const pages = [
   ...readdirSync(join(ROOT, "services")).filter((f) => f.endsWith(".html")).map((f) => "services/" + f),
 ];
 const widths = [
+  { name: "mobile-narrow", w: 320, h: 812, mobile: true },
   { name: "mobile", w: 375, h: 812, mobile: true },
+  { name: "mobile-390", w: 390, h: 844, mobile: true },
+  { name: "mobile-430", w: 430, h: 932, mobile: true },
+  { name: "breakpoint-599", w: 599, h: 900, mobile: true },
+  { name: "breakpoint-600", w: 600, h: 900, mobile: true },
+  { name: "breakpoint-601", w: 601, h: 900, mobile: true },
   { name: "tablet", w: 768, h: 1024, mobile: true },
   { name: "laptop", w: 1024, h: 768, mobile: false },
   { name: "desktop", w: 1440, h: 900, mobile: false },
@@ -151,6 +157,12 @@ async function main() {
 
   // ---- Interaction tests
   console.log("interaction tests");
+  const projectsMarkup = await (await fetch(BASE + "projects.html")).text();
+  if (!/<meta name="robots" content="noindex, follow">/.test(projectsMarkup) ||
+      !/<meta http-equiv="refresh" content="0; url=partnerships\.html">/.test(projectsMarkup))
+    fail("legacy Projects page must remain noindex and redirect to Industry Partnerships");
+  else console.log("  ✓ legacy Projects redirect remains noindex");
+
   let enlargedTextPassed = true;
   for (const width of [320, 768, 1440]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
@@ -215,13 +227,13 @@ async function main() {
   ];
   let editorialHeroesPassed = true;
   for (const spec of editorialHeroes) {
-    for (const width of [320, 375, 390, 430, 768, 1440]) {
+    for (const width of [320, 375, 390, 430, 599, 600, 601, 768, 1440]) {
       await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
       await load(BASE + spec.page);
       const hero = await evaluate(`(() => {
         const hero = document.querySelector('.${spec.name}-hero'), media = hero.querySelector('.hero-media'), img = media.querySelector('img');
         const photo = img.getBoundingClientRect(), description = [...hero.querySelectorAll('.page-hero-inner > p')].filter(p => getComputedStyle(p).display !== 'none').pop();
-        const copy = description.getBoundingClientRect(), overlay = getComputedStyle(media, '::after');
+        const copy = description.getBoundingClientRect();
         return {
           breadcrumb: hero.querySelector('.breadcrumb').innerText.trim().replace(/\\s+/g, ' '),
           label: hero.querySelector('.eyebrow').innerText.trim(),
@@ -231,12 +243,11 @@ async function main() {
           src: new URL(img.currentSrc).pathname.split('/').pop(),
           aspect: photo.width / photo.height,
           photoGap: photo.top - copy.bottom,
-          gradient: overlay.backgroundImage.startsWith('linear-gradient'),
-          mediaBackground: getComputedStyle(media).backgroundImage,
+          split: getComputedStyle(media).position === 'relative' && getComputedStyle(hero, '::before').display === 'none',
           photoCount: media.querySelectorAll('img').length,
           imageLabel: !!hero.querySelector('.hseq-mobile-image-note, .image-note'),
-          contactNext: hero.nextElementSibling?.classList.contains('contact-summary'),
-          contactLinks: [...(hero.nextElementSibling?.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]') || [])].map(a => a.getAttribute('href')),
+          contactNext: hero.nextElementSibling?.classList.contains('contact-quick'),
+          contactLinks: [...(hero.nextElementSibling?.querySelectorAll('a') || [])].map(a => a.getAttribute('href')),
           overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
         };
       })()`);
@@ -244,17 +255,17 @@ async function main() {
       if (!hero.breadcrumb.includes("Home") || !hero.breadcrumb.includes(spec.breadcrumb) || hero.heading !== spec.heading ||
           !hero.photoLoaded || hero.photoCount !== 1 || hero.imageLabel || hero.overflow ||
           (isMobile && (hero.label !== spec.label || hero.description !== spec.copy ||
-            !hero.src.startsWith(spec.name + "-hero-mobile") || Math.abs(hero.aspect - 4 / 5) > .01 ||
-            hero.photoGap < -35 || hero.photoGap > 30 || !hero.gradient || hero.mediaBackground !== "none")) ||
+            !hero.src.startsWith(spec.name + "-hero-mobile") || Math.abs(hero.aspect - (spec.name === "contact" ? 4 / 3 : 16 / 10)) > .01 ||
+            hero.photoGap < 0 || hero.photoGap > 35 || !hero.split)) ||
           (!isMobile && (!hero.src.startsWith(spec.desktopImage) || hero.src.includes("-mobile"))) ||
           (spec.name === "contact" && (!hero.contactNext || !hero.contactLinks.includes("tel:+447708548590") ||
-            !hero.contactLinks.includes("mailto:info@nglobalrenewableltd.co.uk")))) {
+            !hero.contactLinks.includes("mailto:info@nglobalrenewableltd.co.uk") || !hero.contactLinks.includes("#enquiry")))) {
         editorialHeroesPassed = false;
         fail(`${spec.name} hero [${width}]: ` + JSON.stringify(hero));
       }
     }
   }
-  if (editorialHeroesPassed) console.log("  ✓ three editorial heroes: mobile copy, photos, blend and tablet/desktop sources");
+  if (editorialHeroesPassed) console.log("  ✓ three editorial heroes: compact mobile split, breakpoint and tablet/desktop sources");
 
   await send("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
   await load(BASE + "index.html");
@@ -291,15 +302,15 @@ async function main() {
   for (const [width, columns] of [[1440, 3], [768, 2], [375, 1]]) {
     await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 900 });
     const hseq = await evaluate(`(() => {
-      const grid = document.querySelector('.hseq-practice-grid');
-      const titles = [...grid.querySelectorAll('h3')].map(h => h.textContent.trim());
+      const grids = [...document.querySelectorAll('.hseq-practice-grid')], grid = grids[0];
+      const titles = grids.flatMap(g => [...g.querySelectorAll('article h3')].map(h => h.textContent.trim()));
       const rect = grid.querySelector('article').getBoundingClientRect();
       const firstRow = [...grid.querySelectorAll('article')].filter(a => Math.abs(a.getBoundingClientRect().top - rect.top) < 1).length;
-      return { count: titles.length, firstRow, reporting: titles.filter(t => t === 'Incident & Near-Miss Reporting').length,
+      return { count: titles.length, firstRow, groups: grids.map(g => g.previousElementSibling.textContent.trim()), reporting: titles.filter(t => t === 'Incident & Near-Miss Reporting').length,
         traffic: titles.includes('Safe Site Access & Traffic Management'),
         oldReporting: titles.some(t => t === 'Hazard & Near-Miss Reporting' || t === 'Incident Reporting & Learning') };
     })()`);
-    if (hseq.count !== 12 || hseq.firstRow !== columns || hseq.reporting !== 1 || !hseq.traffic || hseq.oldReporting) {
+    if (hseq.count !== 12 || hseq.firstRow !== columns || hseq.groups.join(",") !== "Planning,On-site controls,Reporting" || hseq.reporting !== 1 || !hseq.traffic || hseq.oldReporting) {
       hseqPassed = false;
       fail(`HSEQ practices [${width}]: ` + JSON.stringify(hseq));
     }
@@ -348,6 +359,62 @@ async function main() {
     fail("partnership form: " + JSON.stringify(partnershipForm));
   else if (partnershipLinksPassed) console.log("  ✓ partnership links preselect categories; optional project details and project validation work");
 
+  let serviceRoutesPassed = true;
+  for (const slug of ["surveying-setting-out", "solar-piling", "civil-groundworks", "mechanical-installation", "electrical-installation"]) {
+    await load(BASE + "services/" + slug + ".html");
+    const route = await evaluate(`(() => {
+      const links = [...document.querySelectorAll('.service-hero-enquiry, .side-box .btn--primary, .related-services .services-cta .btn--primary')];
+      return links.map(a => ({ href: a.href, text: a.innerText.trim() }));
+    })()`);
+    if (route.length !== 3 || route.some(a => !a.href.includes("service=" + slug)) ||
+        (slug === "solar-piling" && route.some(a => !a.text.includes("Discuss piling and foundations")))) {
+      serviceRoutesPassed = false;
+      fail(`service enquiry links [${slug}]: ` + JSON.stringify(route));
+      continue;
+    }
+    await load(route[0].href);
+    const selection = await evaluate(`(() => {
+      const form = document.getElementById('enquiry-form');
+      return { selected: [...form.querySelectorAll('input[name="services"]:checked')].map(i => i.dataset.service),
+        category: form.elements.enquiryCategory.value, projectVisible: !document.getElementById('project-panel').hidden };
+    })()`);
+    if (selection.selected.join() !== slug || selection.category !== "project" || !selection.projectVisible) {
+      serviceRoutesPassed = false;
+      fail(`service enquiry selection [${slug}]: ` + JSON.stringify(selection));
+    }
+  }
+  await load(BASE + "contact.html?service=not-a-service#enquiry");
+  const phoneRequirements = await evaluate(`(() => {
+    const f = document.getElementById('enquiry-form'), method = f.elements.contactMethod, phone = f.elements.phone;
+    const initiallyOptional = !phone.required && !f.querySelector('input[name="services"]:checked');
+    f.elements.fullName.value = 'Test Person'; f.elements.company.value = 'Test Co'; f.elements.email.value = 'test@example.co.uk';
+    method.value = 'Email'; method.dispatchEvent(new Event('change'));
+    f.querySelector('[data-step="0"] [data-next]').click();
+    const emailContinues = !f.querySelector('[data-step="1"]').hidden;
+    f.querySelector('[data-step="1"] [data-back]').click();
+    method.value = 'Telephone'; method.dispatchEvent(new Event('change'));
+    f.querySelector('[data-step="0"] [data-next]').click();
+    return { initiallyOptional, emailContinues, phoneRequired: phone.required, phoneInvalid: phone.getAttribute('aria-invalid'),
+      blocked: !f.querySelector('[data-step="0"]').hidden };
+  })()`);
+  if (!phoneRequirements.initiallyOptional || !phoneRequirements.emailContinues || !phoneRequirements.phoneRequired ||
+      phoneRequirements.phoneInvalid !== "true" || !phoneRequirements.blocked) {
+    serviceRoutesPassed = false;
+    fail("project contact preference: " + JSON.stringify(phoneRequirements));
+  }
+  await load(BASE + "contact.html#callback");
+  const callbackRoute = await evaluate(`(() => ({
+    selected: document.getElementById('tab-callback').getAttribute('aria-selected'),
+    visible: !document.getElementById('callback-panel').hidden,
+    required: document.getElementById('cb-phone').required,
+    inView: document.getElementById('enquiry').getBoundingClientRect().top < innerHeight
+  }))()`);
+  if (callbackRoute.selected !== "true" || !callbackRoute.visible || !callbackRoute.required || !callbackRoute.inView) {
+    serviceRoutesPassed = false;
+    fail("callback route: " + JSON.stringify(callbackRoute));
+  }
+  if (serviceRoutesPassed) console.log("  ✓ service preselection, contact preferences and callback route");
+
   await load(BASE + "contact.html");
   const form = await evaluate(`(async () => {
     const f = document.getElementById('enquiry-form'); const res = f.querySelector('.form-result');
@@ -372,7 +439,7 @@ async function main() {
       finalText: res.textContent.trim(), endpoint: f.dataset.endpoint, enabled: f.dataset.enabled, kept: f.elements.fullName.value };
   })()`);
   const expectBad = JSON.stringify(form.badErrors) === JSON.stringify(["email", "phone"]);
-  if (form.emptyErrors !== 4 || !expectBad || !form.review.includes("Test Person") || form.finalErrors !== 0 || !/error/.test(form.finalType) || !/not been sent/.test(form.finalText) || form.endpoint !== "" || form.enabled !== "false" || form.kept !== "Test Person")
+  if (form.emptyErrors !== 3 || !expectBad || !form.review.includes("Test Person") || form.finalErrors !== 0 || !/error/.test(form.finalType) || !/not been sent/.test(form.finalText) || form.endpoint !== "" || form.enabled !== "false" || form.kept !== "Test Person")
     fail("contact form: " + JSON.stringify(form));
   else console.log("  ✓ project form: step validation, review and unsent local preview preserve data");
 

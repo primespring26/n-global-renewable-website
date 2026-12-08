@@ -903,7 +903,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 .about-story-hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.55rem); }
 .about-story-hero h1 .about-highlight { color: var(--green-on-dark); }
-.about-story-hero .page-hero-inner > p:last-child { max-width: 760px; }
+.about-story-hero .page-hero-inner > p { max-width: 760px; }
 .about-profile .split { grid-template-columns: 1.05fr 1fr; }
 .about-profile .split-media, .about-focus .split-media { margin: 0; }
 .about-profile .split-media::after, .about-focus .split-media::after { width: 34%; height: 34%; right: -12px; bottom: -12px; opacity: .28; }
@@ -1273,17 +1273,17 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* ---------- Mobile editorial heroes ---------- */
 .mobile-hero-mobile { display: none; }
 @media (max-width: 600px) {
-  :is(.hseq-hero, .partnerships-hero, .contact-hero) { background: #071a36; }
+  :is(.hseq-hero, .partnerships-hero, .contact-hero) { display: flex; flex-direction: column; background: #071a36; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero)::before { display: none; }
-  :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media { inset: auto 0 0; }
-  :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media::after {
-    content: ""; position: absolute; inset: 0 0 auto; height: clamp(90px, 25vw, 130px);
-    background: linear-gradient(180deg, #071a36, transparent);
-  }
+  :is(.hseq-hero, .partnerships-hero, .contact-hero) > .container { order: 0; }
+  :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media { position: relative; inset: auto; z-index: auto; order: 1; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media img {
-    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center;
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
   }
-  :is(.hseq-hero, .partnerships-hero, .contact-hero) .page-hero-inner { min-height: 0; padding: 24px 0 calc(125vw - 20px); }
+  .hseq-hero .hero-media img { object-position: center 20%; }
+  .partnerships-hero .hero-media img { object-position: center 22%; }
+  .contact-hero .hero-media img { aspect-ratio: 4 / 3; object-position: center 22%; }
+  :is(.hseq-hero, .partnerships-hero, .contact-hero) .page-hero-inner { min-height: 0; padding: 24px 0; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .breadcrumb { margin-bottom: 12px; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .breadcrumb ol { font-size: .78rem; line-height: 1.4; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .eyebrow { margin-bottom: 12px; }
@@ -1293,4 +1293,41 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   :is(.partnerships-hero, .contact-hero) .mobile-hero-desktop { display: none; }
   .hseq-hero .hseq-label-mobile, .hseq-hero .hseq-desc-mobile,
   :is(.partnerships-hero, .contact-hero) .mobile-hero-mobile { display: block; }
+}
+
+.workflow-link { display: flex; width: fit-content; margin: 0 auto; }
+.about-intro-mobile, .services-jump, .service-hero-enquiry, .contact-quick { display: none; }
+.legal-hero .page-hero-inner { padding: clamp(28px, 4vw, 48px) 0; }
+.legal-hero h1 { margin-bottom: .3em; }
+.hseq-practices .hseq-practice-grid + h3 { margin-top: 24px; }
+.contact-direct p { margin: 10px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .about-story-hero .about-intro-desktop { display: none; }
+  .about-story-hero .about-intro-mobile { display: block; }
+  .about-profile .split { gap: 24px; }
+  .about-values-grid li { padding: 12px 0; }
+  .services-jump, .service-hero-enquiry { display: inline-flex; align-self: flex-start; margin-top: 18px; }
+  .services-specialism .split { gap: 20px; }
+  .services-specialism .split-media img { aspect-ratio: 16 / 9; }
+  .services-specialism .check-list { margin-top: 1em; }
+  .service-detail-hero { display: flex; flex-direction: column; }
+  .service-detail-hero::before { display: none; }
+  .service-detail-hero > .container { order: 0; }
+  .service-detail-hero .page-hero-inner { padding: 24px 0; }
+  .service-detail-hero .hero-media { position: relative; inset: auto; z-index: auto; order: 1; }
+  .service-detail-hero .hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center; }
+  .service-detail-hero--surveying-setting-out .hero-media img { object-position: center 50%; }
+  .service-detail-hero--solar-piling .hero-media img { object-position: center 50%; }
+  .service-detail-hero--civil-groundworks .hero-media img { object-position: center 55%; }
+  .service-detail-hero--mechanical-installation .hero-media img,
+  .service-detail-hero--electrical-installation .hero-media img { object-position: center 35%; }
+  .service-figure { display: none; }
+  .service-block { margin-bottom: 28px; }
+  .scope-list { gap: 8px; margin-bottom: 20px; }
+  .scope-list li { padding: 13px 15px; }
+  .contact-quick { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 16px 20px; background: #f3f7f5; }
+  .contact-quick a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--navy); font-weight: 700; }
+  .contact-quick svg { width: 18px; height: 18px; color: var(--green-btn); }
+  .contact-summary { display: none; }
+  .contact-support { display: none; }
 }
