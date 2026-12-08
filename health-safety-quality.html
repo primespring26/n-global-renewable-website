@@ -31,7 +31,8 @@
   <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="preload" as="image" href="assets/images/hseq-hero-1280.webp" type="image/webp" imagesrcset="assets/images/hseq-hero-768.webp 768w, assets/images/hseq-hero-1280.webp 1280w, assets/images/hseq-hero-1920.webp 1920w, assets/images/hseq-hero-2172.webp 2172w" imagesizes="100vw">
+  <link rel="preload" as="image" href="assets/images/hseq-hero-1280.webp" type="image/webp" imagesrcset="assets/images/hseq-hero-768.webp 768w, assets/images/hseq-hero-1280.webp 1280w, assets/images/hseq-hero-1920.webp 1920w, assets/images/hseq-hero-2172.webp 2172w" imagesizes="100vw" media="(min-width: 601px)">
+  <link rel="preload" as="image" href="assets/images/hseq-hero-mobile.webp" type="image/webp" imagesrcset="assets/images/hseq-hero-mobile-600.webp 600w, assets/images/hseq-hero-mobile.webp 1200w" imagesizes="100vw" media="(max-width: 600px)">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -73,26 +74,25 @@
   <main id="main">
 <section class="page-hero hseq-hero">
     <div class="hero-media">
-      <img src="assets/images/hseq-hero-1280.webp" srcset="assets/images/hseq-hero-768.webp 768w, assets/images/hseq-hero-1280.webp 1280w, assets/images/hseq-hero-1920.webp 1920w, assets/images/hseq-hero-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing work at a solar farm with a piling rig and solar panels behind them" width="2172" height="724" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 600px)" srcset="assets/images/hseq-hero-mobile-600.webp 600w, assets/images/hseq-hero-mobile.webp 1200w" sizes="100vw" width="1200" height="1500"><img src="assets/images/hseq-hero-1280.webp" srcset="assets/images/hseq-hero-768.webp 768w, assets/images/hseq-hero-1280.webp 1280w, assets/images/hseq-hero-1920.webp 1920w, assets/images/hseq-hero-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing work at a solar farm with a piling rig and solar panels behind them" width="2172" height="724" fetchpriority="high" decoding="async"></picture>
     </div>
     <div class="container">
       <div class="page-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Health, Safety &amp; Quality</span></li></ol>
         </nav>
-        <p class="eyebrow">Health, Safety, Environment &amp; Quality</p>
+        <p class="eyebrow"><span class="hseq-label-desktop">Health, Safety, Environment &amp; Quality</span><span class="hseq-label-mobile">Our HSEQ Commitment</span></p>
         <h1>Built on Safety.<br><span class="text-soft-green">Driven by Quality.</span></h1>
-        <p>Our commitment is to develop responsible construction practices that protect people, safeguard the environment and support quality throughout the solar construction lifecycle.</p>
+        <p class="hseq-desc-desktop">Our commitment is to develop responsible construction practices that protect people, safeguard the environment and support quality throughout the solar construction lifecycle.</p>
+        <p class="hseq-desc-mobile">We aim to protect people, safeguard the environment and uphold quality across solar construction.</p>
       </div>
     </div>
-    <span class="image-note">Illustrative image</span>
   </section>
 
   <section class="section hseq-editorial" aria-labelledby="commitment-heading">
     <div class="container split">
       <div class="split-media reveal">
         <img src="assets/images/hseq-safety-briefing-768.webp" srcset="assets/images/hseq-safety-briefing-768.webp 768w, assets/images/hseq-safety-briefing-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 50vw" alt="A supervisor leads a safety briefing with a construction team at a solar farm" width="1024" height="768" loading="lazy" decoding="async">
-        <span class="media-caption">Illustrative image</span>
       </div>
       <div class="reveal">
         <p class="eyebrow">Our Commitment</p>
@@ -161,7 +161,6 @@
     <div class="container split split--reverse">
       <div class="split-media reveal">
         <img src="assets/images/hseq-environment-768.webp" srcset="assets/images/hseq-environment-768.webp 768w, assets/images/hseq-environment-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 50vw" alt="Two site personnel reviewing environmental conditions beside a solar farm and surrounding vegetation" width="1024" height="768" loading="lazy" decoding="async">
-        <span class="media-caption">Illustrative image</span>
       </div>
       <div class="reveal">
         <p class="eyebrow">Protecting Our Environment</p>
@@ -185,7 +184,6 @@
     <div class="container split">
       <div class="split-media reveal">
         <img src="assets/images/hseq-quality-assurance-768.webp" srcset="assets/images/hseq-quality-assurance-768.webp 768w, assets/images/hseq-quality-assurance-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 50vw" alt="Two engineers measure and record details of a solar mounting foundation" width="1024" height="768" loading="lazy" decoding="async">
-        <span class="media-caption">Illustrative image</span>
       </div>
       <div class="reveal">
         <p class="eyebrow">Quality Without Compromise</p>

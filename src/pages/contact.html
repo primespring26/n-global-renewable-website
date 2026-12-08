@@ -5,23 +5,25 @@
   "orgSchema": true,
   "cta": false,
   "scripts": ["contact-form.js"],
+  "preloadMobileImage": "contact-hero-mobile.webp",
+  "preloadMobileSrcset": "assets/images/contact-hero-mobile-600.webp 600w, assets/images/contact-hero-mobile.webp 1200w",
   "preloadImage": "contact-hero-consultation-1280.webp",
   "preloadSrcset": "assets/images/contact-hero-consultation-768.webp 768w, assets/images/contact-hero-consultation-1280.webp 1280w, assets/images/contact-hero-consultation-1920.webp 1920w, assets/images/contact-hero-consultation-2172.webp 2172w",
   "preloadSizes": "100vw"
 } -->
   <section class="page-hero contact-hero">
     <div class="hero-media">
-      <img src="{{root}}assets/images/contact-hero-consultation-1280.webp" srcset="{{root}}assets/images/contact-hero-consultation-768.webp 768w, {{root}}assets/images/contact-hero-consultation-1280.webp 1280w, {{root}}assets/images/contact-hero-consultation-1920.webp 1920w, {{root}}assets/images/contact-hero-consultation-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing solar project plans together" width="2172" height="724" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 600px)" srcset="{{root}}assets/images/contact-hero-mobile-600.webp 600w, {{root}}assets/images/contact-hero-mobile.webp 1200w" sizes="100vw" width="1200" height="1500"><img src="{{root}}assets/images/contact-hero-consultation-1280.webp" srcset="{{root}}assets/images/contact-hero-consultation-768.webp 768w, {{root}}assets/images/contact-hero-consultation-1280.webp 1280w, {{root}}assets/images/contact-hero-consultation-1920.webp 1920w, {{root}}assets/images/contact-hero-consultation-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing solar project plans together" width="2172" height="724" fetchpriority="high" decoding="async"></picture>
     </div>
     <div class="container">
       <div class="page-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="{{root}}index.html">Home</a></li><li><span aria-current="page">Contact Us</span></li></ol></nav>
         <p class="eyebrow">Let's Connect</p>
         <h1>Your Project. <span class="text-soft-green">Our Shared Ambition.</span></h1>
-        <p>Connect with N Global Renewable Ltd to discuss your upcoming utility-scale solar construction requirements.</p>
+        <p class="mobile-hero-desktop">Connect with N Global Renewable Ltd to discuss your upcoming utility-scale solar construction requirements.</p>
+        <p class="mobile-hero-mobile">Talk to us about your next utility-scale solar construction project.</p>
       </div>
     </div>
-    <span class="image-note">Illustrative image</span>
   </section>
 
   <section class="contact-summary" aria-label="Contact information">
@@ -126,7 +128,7 @@
           </div>
         </div>
         <aside class="contact-support">
-          <div class="contact-support-photo"><img src="{{root}}assets/images/about-industry-partnerships-768.webp" srcset="{{root}}assets/images/about-industry-partnerships-768.webp 768w, {{root}}assets/images/about-industry-partnerships.webp 1024w" sizes="(max-width: 900px) 100vw, 35vw" alt="Construction professionals discussing solar project plans together" width="1024" height="768" loading="lazy" decoding="async"><span class="media-caption">Illustrative image</span></div>
+          <div class="contact-support-photo"><img src="{{root}}assets/images/about-industry-partnerships-768.webp" srcset="{{root}}assets/images/about-industry-partnerships-768.webp 768w, {{root}}assets/images/about-industry-partnerships.webp 1024w" sizes="(max-width: 900px) 100vw, 35vw" alt="Construction professionals discussing solar project plans together" width="1024" height="768" loading="lazy" decoding="async"></div>
           <h2>Working Together for Renewable Energy</h2>
           <ul class="contact-support-list">
             <li>{{icon:check}}<span>UK-wide solar construction focus.</span></li>

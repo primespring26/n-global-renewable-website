@@ -31,7 +31,8 @@
   <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="preload" as="image" href="assets/images/partnerships-hero-1280.webp" type="image/webp" imagesrcset="assets/images/partnerships-hero-768.webp 768w, assets/images/partnerships-hero-1280.webp 1280w, assets/images/partnerships-hero-1920.webp 1920w, assets/images/partnerships-hero-2172.webp 2172w" imagesizes="100vw">
+  <link rel="preload" as="image" href="assets/images/partnerships-hero-1280.webp" type="image/webp" imagesrcset="assets/images/partnerships-hero-768.webp 768w, assets/images/partnerships-hero-1280.webp 1280w, assets/images/partnerships-hero-1920.webp 1920w, assets/images/partnerships-hero-2172.webp 2172w" imagesizes="100vw" media="(min-width: 601px)">
+  <link rel="preload" as="image" href="assets/images/partnerships-hero-mobile.webp" type="image/webp" imagesrcset="assets/images/partnerships-hero-mobile-600.webp 600w, assets/images/partnerships-hero-mobile.webp 1200w" imagesizes="100vw" media="(max-width: 600px)">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -73,17 +74,17 @@
   <main id="main">
 <section class="page-hero partnerships-hero">
     <div class="hero-media">
-      <img src="assets/images/partnerships-hero-1280.webp" srcset="assets/images/partnerships-hero-768.webp 768w, assets/images/partnerships-hero-1280.webp 1280w, assets/images/partnerships-hero-1920.webp 1920w, assets/images/partnerships-hero-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing a solar project while walking on site" width="2172" height="724" fetchpriority="high" decoding="async">
+      <picture><source media="(max-width: 600px)" srcset="assets/images/partnerships-hero-mobile-600.webp 600w, assets/images/partnerships-hero-mobile.webp 1200w" sizes="100vw" width="1200" height="1500"><img src="assets/images/partnerships-hero-1280.webp" srcset="assets/images/partnerships-hero-768.webp 768w, assets/images/partnerships-hero-1280.webp 1280w, assets/images/partnerships-hero-1920.webp 1920w, assets/images/partnerships-hero-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing a solar project while walking on site" width="2172" height="724" fetchpriority="high" decoding="async"></picture>
     </div>
     <div class="container">
       <div class="page-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Home</a></li><li><span aria-current="page">Industry Partnerships</span></li></ol></nav>
-        <p class="eyebrow">Building Industry Partnerships</p>
+        <p class="eyebrow"><span class="mobile-hero-desktop">Building Industry Partnerships</span><span class="mobile-hero-mobile">Industry Partnerships</span></p>
         <h1>Building Partnerships. <span class="text-soft-green">Powering the Future.</span></h1>
-        <p>Working towards meaningful partnerships with EPC contractors, renewable energy developers and construction specialists to support the future of utility-scale solar infrastructure across the UK.</p>
+        <p class="mobile-hero-desktop">Working towards meaningful partnerships with EPC contractors, renewable energy developers and construction specialists to support the future of utility-scale solar infrastructure across the UK.</p>
+        <p class="mobile-hero-mobile">We welcome conversations with EPC contractors, developers and specialists working on UK solar projects.</p>
       </div>
     </div>
-    <span class="image-note">Illustrative image</span>
   </section>
 
   <section class="section partnerships-audience" aria-labelledby="partnership-audience-heading">
@@ -94,15 +95,15 @@
       </div>
       <div class="partnership-cards">
         <article class="partnership-card">
-          <div class="partnership-card-media"><img src="assets/images/epc-principal-contractors-768.webp" srcset="assets/images/epc-principal-contractors-768.webp 768w, assets/images/epc-principal-contractors-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 33vw" alt="Construction professionals reviewing technical drawings" width="1152" height="768" loading="lazy" decoding="async"><span class="media-caption">Illustrative image</span></div>
+          <div class="partnership-card-media"><img src="assets/images/epc-principal-contractors-768.webp" srcset="assets/images/epc-principal-contractors-768.webp 768w, assets/images/epc-principal-contractors-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 33vw" alt="Construction professionals reviewing technical drawings" width="1152" height="768" loading="lazy" decoding="async"></div>
           <div class="partnership-card-body"><h3>EPC &amp; Principal Contractors</h3><p>We aim to engage with contractors on solar construction packages, with a focus on piling, foundations and coordinated site support.</p><a class="link-arrow" href="contact.html?category=epc#enquiry">Discuss Construction Packages <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </article>
         <article class="partnership-card">
-          <div class="partnership-card-media"><img src="assets/images/renewable-energy-developers-768.webp" srcset="assets/images/renewable-energy-developers-768.webp 768w, assets/images/renewable-energy-developers-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 33vw" alt="Professionals discussing plans overlooking a solar farm" width="1152" height="768" loading="lazy" decoding="async"><span class="media-caption">Illustrative image</span></div>
+          <div class="partnership-card-media"><img src="assets/images/renewable-energy-developers-768.webp" srcset="assets/images/renewable-energy-developers-768.webp 768w, assets/images/renewable-energy-developers-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 33vw" alt="Professionals discussing plans overlooking a solar farm" width="1152" height="768" loading="lazy" decoding="async"></div>
           <div class="partnership-card-body"><h3>Renewable Energy Developers</h3><p>We welcome early conversations with developers about construction requirements, project programmes and future opportunities.</p><a class="link-arrow" href="contact.html?category=developer#enquiry">Discuss Your Development <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </article>
         <article class="partnership-card">
-          <div class="partnership-card-media"><img src="assets/images/specialist-construction-partners-768.webp" srcset="assets/images/specialist-construction-partners-768.webp 768w, assets/images/specialist-construction-partners-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 33vw" alt="Specialists discussing piling operations at a solar construction site" width="1152" height="768" loading="lazy" decoding="async"><span class="media-caption">Illustrative image</span></div>
+          <div class="partnership-card-media"><img src="assets/images/specialist-construction-partners-768.webp" srcset="assets/images/specialist-construction-partners-768.webp 768w, assets/images/specialist-construction-partners-1152.webp 1152w" sizes="(max-width: 700px) 100vw, 33vw" alt="Specialists discussing piling operations at a solar construction site" width="1152" height="768" loading="lazy" decoding="async"></div>
           <div class="partnership-card-body"><h3>Specialist Construction Partners</h3><p>We seek to develop relationships with specialist subcontractors whose expertise can support coordinated solar project delivery.</p><a class="link-arrow" href="contact.html?category=specialist#enquiry">Explore Collaboration <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </article>
       </div>
@@ -113,7 +114,6 @@
     <div class="container split">
       <div class="split-media">
         <img src="assets/images/collaboration-opportunities-768.webp" srcset="assets/images/collaboration-opportunities-768.webp 768w, assets/images/collaboration-opportunities-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 50vw" alt="A diverse group of professionals discussing solar project plans" width="1024" height="768" loading="lazy" decoding="async">
-        <span class="media-caption">Illustrative image</span>
       </div>
       <div>
         <p class="eyebrow">Partnership Opportunities</p>

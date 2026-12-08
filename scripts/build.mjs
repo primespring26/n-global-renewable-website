@@ -222,7 +222,10 @@ function head(r, meta, path) {
   const preloadSet = meta.preloadSrcset
     ? ` type="image/webp" imagesrcset="${meta.preloadSrcset.split(", ").map((x) => r + x).join(", ")}" imagesizes="${meta.preloadSizes || "100vw"}"`
     : "";
-  const preload = meta.preloadImage ? `\n  <link rel="preload" as="image" href="${r}assets/images/${meta.preloadImage}"${preloadSet}>` : "";
+  const preload = meta.preloadImage ? `\n  <link rel="preload" as="image" href="${r}assets/images/${meta.preloadImage}"${preloadSet}${meta.preloadMobileImage ? ' media="(min-width: 601px)"' : ""}>` : "";
+  const mobilePreload = meta.preloadMobileImage
+    ? `\n  <link rel="preload" as="image" href="${r}assets/images/${meta.preloadMobileImage}" type="image/webp" imagesrcset="${meta.preloadMobileSrcset.split(", ").map((x) => r + x).join(", ")}" imagesizes="100vw" media="(max-width: 600px)">`
+    : "";
   const scripts = (meta.scripts || []).map((s) => `\n  <script src="${r}assets/js/${s}" defer></script>`).join("");
   return `<!doctype html>
 <html lang="en-GB" class="no-js">
@@ -256,7 +259,7 @@ function head(r, meta, path) {
   <link rel="manifest" href="${r}site.webmanifest">
   <link rel="preload" href="${r}assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${r}assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${r}assets/css/styles.css">${preload}
+  <link rel="stylesheet" href="${r}assets/css/styles.css">${preload}${mobilePreload}
   <script src="${r}assets/js/main.js" defer></script>${scripts}${ld}
 </head>`;
 }
@@ -275,7 +278,6 @@ function serviceCards(r, list = services, headingLevel = "h3") {
           <div class="card-media">
             ${s.core ? `<span class="badge-core">${icon("star")} Core Service</span>` : ""}
             <div class="card-img">${servicePhoto(r, s, { cls: s.imageFocus || "" })}</div>
-            <span class="card-caption">Illustrative image</span>
             <span class="card-icon">${icon(s.icon)}</span>
           </div>
           <div class="card-body">
@@ -397,7 +399,6 @@ function servicePage(s, i) {
         <p>${esc(s.intro)}</p>
       </div>
     </div>
-    <span class="image-note">Illustrative image</span>
   </section>
 
   <section class="section">
@@ -405,7 +406,6 @@ function servicePage(s, i) {
       <div class="service-main">
         <figure class="service-figure reveal">
           ${servicePhoto(r, s, { sizes: "(max-width: 960px) 100vw, 800px" })}
-          <figcaption>Illustrative image — not a completed N Global Renewable Ltd project.</figcaption>
         </figure>
 
         <div class="service-block reveal">

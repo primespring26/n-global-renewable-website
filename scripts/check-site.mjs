@@ -127,6 +127,7 @@ async function main() {
       links: [...document.querySelectorAll('a[href]')].map(a => a.href),
       tel: [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')),
       year: document.querySelector('[data-year]')?.textContent,
+      imageLabels: document.querySelectorAll('.image-note, .media-caption, .card-caption, .service-figure figcaption, .hseq-mobile-image-note').length,
       ids: (() => { const s = new Set(), d = []; document.querySelectorAll('[id]').forEach(e => s.has(e.id) ? d.push(e.id) : s.add(e.id)); return d; })(),
     }))()`);
     if (!info.title || !info.desc) fail(`${page}: missing title/description`);
@@ -134,6 +135,7 @@ async function main() {
     info.noAlt.forEach((s) => fail(`${page}: image without alt ${s}`));
     info.brokenImgs.forEach((s) => fail(`${page}: broken image ${s}`));
     info.ids.forEach((s) => fail(`${page}: duplicate id ${s}`));
+    if (info.imageLabels) fail(`${page}: ${info.imageLabels} image labels remain`);
     info.tel.forEach((t) => t !== "tel:+447708548590" && fail(`${page}: unexpected tel link ${t}`));
     if (info.year !== String(new Date().getFullYear())) fail(`${page}: copyright year ${info.year}`);
     for (const href of info.links) {
@@ -149,6 +151,111 @@ async function main() {
 
   // ---- Interaction tests
   console.log("interaction tests");
+  let enlargedTextPassed = true;
+  for (const width of [320, 768, 1440]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
+    for (const page of pages) {
+      await load(BASE + page);
+      const layout = await evaluate(`(() => {
+        document.documentElement.style.fontSize = '200%';
+        document.querySelectorAll('.reveal,.reveal-stagger').forEach(e => e.classList.add('is-visible'));
+        const root = document.documentElement;
+        return { width: root.clientWidth, scrollWidth: root.scrollWidth };
+      })()`);
+      if (layout.scrollWidth > layout.width) {
+        enlargedTextPassed = false;
+        fail(`${page} [${width}, 200% text] horizontal overflow: ` + JSON.stringify(layout));
+      }
+    }
+  }
+  if (enlargedTextPassed) console.log("  ✓ all pages reflow at 200% text across mobile, tablet and desktop");
+
+  let heroPassed = true;
+  for (const width of [320, 375, 390, 430]) {
+    await send("Emulation.setDeviceMetricsOverride", { width, height: 812, deviceScaleFactor: 1, mobile: true });
+    await load(BASE + "index.html");
+    await sleep(900);
+    const hero = await evaluate(`(() => {
+      const hero = document.querySelector('.hero'), image = hero.querySelector('.hero-media');
+      const content = hero.querySelector('.hero-content'), buttons = [...content.querySelectorAll('.btn')];
+      const strip = document.querySelector('.feature-strip'), items = [...strip.querySelectorAll('li')];
+      const rect = e => e.getBoundingClientRect();
+      const photo = rect(image), first = rect(buttons[0]), second = rect(buttons[1]);
+      return {
+        label: content.querySelector('.eyebrow').innerText.trim(),
+        description: content.querySelector('.hero-desc-mobile').innerText.trim(),
+        imageLoaded: image.querySelector('img').naturalWidth > 0,
+        aspect: photo.width / photo.height,
+        imageAfterContent: photo.top >= rect(content).bottom,
+        imageInViewport: photo.top < innerHeight,
+        stripAfterImage: rect(strip).top >= photo.bottom - 1,
+        columns: items.filter(item => Math.abs(rect(item).top - rect(items[0]).top) < 1).length,
+        buttons: buttons.map(b => ({ href: b.getAttribute('href'), height: rect(b).height })),
+        stacked: second.top > first.bottom && Math.abs(first.width - second.width) < 1,
+        overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+      };
+    })()`);
+    if (hero.label !== "UK SOLAR CONSTRUCTION" ||
+        hero.description !== "Solar piling, foundations and coordinated construction support for utility-scale solar projects across the UK." ||
+        !hero.imageLoaded || Math.abs(hero.aspect - 16 / 9) > .01 || !hero.imageAfterContent || !hero.imageInViewport ||
+        !hero.stripAfterImage || hero.columns !== (width < 350 ? 1 : 2) ||
+        hero.buttons.length !== 2 || hero.buttons[0].href !== "contact.html#enquiry" ||
+        hero.buttons[1].href !== "services.html" || hero.buttons.some(b => b.height < 44) ||
+        !hero.stacked || hero.overflow) {
+      heroPassed = false;
+      fail(`mobile homepage hero [${width}]: ` + JSON.stringify(hero));
+    }
+  }
+  if (heroPassed) console.log("  ✓ mobile homepage hero: copy, image, buttons and strengths at 320–430px");
+
+  const editorialHeroes = [
+    { page: "health-safety-quality.html", name: "hseq", breadcrumb: "Health, Safety & Quality", label: "OUR HSEQ COMMITMENT", heading: "Built on Safety. Driven by Quality.", copy: "We aim to protect people, safeguard the environment and uphold quality across solar construction.", desktopImage: "hseq-hero-" },
+    { page: "partnerships.html", name: "partnerships", breadcrumb: "Industry Partnerships", label: "INDUSTRY PARTNERSHIPS", heading: "Building Partnerships. Powering the Future.", copy: "We welcome conversations with EPC contractors, developers and specialists working on UK solar projects.", desktopImage: "partnerships-hero-" },
+    { page: "contact.html", name: "contact", breadcrumb: "Contact Us", label: "LET'S CONNECT", heading: "Your Project. Our Shared Ambition.", copy: "Talk to us about your next utility-scale solar construction project.", desktopImage: "contact-hero-consultation-" },
+  ];
+  let editorialHeroesPassed = true;
+  for (const spec of editorialHeroes) {
+    for (const width of [320, 375, 390, 430, 768, 1440]) {
+      await send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 });
+      await load(BASE + spec.page);
+      const hero = await evaluate(`(() => {
+        const hero = document.querySelector('.${spec.name}-hero'), media = hero.querySelector('.hero-media'), img = media.querySelector('img');
+        const photo = img.getBoundingClientRect(), description = [...hero.querySelectorAll('.page-hero-inner > p')].filter(p => getComputedStyle(p).display !== 'none').pop();
+        const copy = description.getBoundingClientRect(), overlay = getComputedStyle(media, '::after');
+        return {
+          breadcrumb: hero.querySelector('.breadcrumb').innerText.trim().replace(/\\s+/g, ' '),
+          label: hero.querySelector('.eyebrow').innerText.trim(),
+          heading: hero.querySelector('h1').innerText.trim().replace(/\\s+/g, ' '),
+          description: description.innerText.trim(),
+          photoLoaded: img.naturalWidth > 0,
+          src: new URL(img.currentSrc).pathname.split('/').pop(),
+          aspect: photo.width / photo.height,
+          photoGap: photo.top - copy.bottom,
+          gradient: overlay.backgroundImage.startsWith('linear-gradient'),
+          mediaBackground: getComputedStyle(media).backgroundImage,
+          photoCount: media.querySelectorAll('img').length,
+          imageLabel: !!hero.querySelector('.hseq-mobile-image-note, .image-note'),
+          contactNext: hero.nextElementSibling?.classList.contains('contact-summary'),
+          contactLinks: [...(hero.nextElementSibling?.querySelectorAll('a[href^="tel:"], a[href^="mailto:"]') || [])].map(a => a.getAttribute('href')),
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth
+        };
+      })()`);
+      const isMobile = width <= 600;
+      if (!hero.breadcrumb.includes("Home") || !hero.breadcrumb.includes(spec.breadcrumb) || hero.heading !== spec.heading ||
+          !hero.photoLoaded || hero.photoCount !== 1 || hero.imageLabel || hero.overflow ||
+          (isMobile && (hero.label !== spec.label || hero.description !== spec.copy ||
+            !hero.src.startsWith(spec.name + "-hero-mobile") || Math.abs(hero.aspect - 4 / 5) > .01 ||
+            hero.photoGap < -35 || hero.photoGap > 30 || !hero.gradient || hero.mediaBackground !== "none")) ||
+          (!isMobile && (!hero.src.startsWith(spec.desktopImage) || hero.src.includes("-mobile"))) ||
+          (spec.name === "contact" && (!hero.contactNext || !hero.contactLinks.includes("tel:+447708548590") ||
+            !hero.contactLinks.includes("mailto:info@nglobalrenewableltd.co.uk")))) {
+        editorialHeroesPassed = false;
+        fail(`${spec.name} hero [${width}]: ` + JSON.stringify(hero));
+      }
+    }
+  }
+  if (editorialHeroesPassed) console.log("  ✓ three editorial heroes: mobile copy, photos, blend and tablet/desktop sources");
+
   await send("Emulation.setDeviceMetricsOverride", { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
   await load(BASE + "index.html");
   const menu = await evaluate(`(async () => {
