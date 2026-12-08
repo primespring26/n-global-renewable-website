@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://primespring26.github.io/n-global-renewable-website/sitemap.xml

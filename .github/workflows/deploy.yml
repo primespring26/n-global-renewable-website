@@ -1,0 +1,65 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build pages
+        run: node scripts/build.mjs
+        env:
+          # Canonical URLs, sitemap and 404 paths follow the actual Pages URL
+          # (project URL now, custom domain later).
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Optional: set a repository variable FORM_ENDPOINT once an approved
+          # form service has been configured. Leave unset to keep the form inactive.
+          FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+          # Enable only after the integration has been approved and tested.
+          FORM_ENABLED: ${{ vars.FORM_ENABLED }}
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r *.html services assets favicon.ico robots.txt sitemap.xml site.webmanifest .nojekyll _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,153 @@
+<!--meta {
+  "title": "Contact Us | Discuss Your Solar Construction Project | N Global Renewable Ltd",
+  "description": "Discuss your utility-scale solar construction project with N Global Renewable Ltd. Call 07708 548590 or email info@nglobalrenewableltd.co.uk.",
+  "nav": "contact",
+  "orgSchema": true,
+  "cta": false,
+  "scripts": ["contact-form.js"],
+  "preloadImage": "contact-hero-consultation-1280.webp",
+  "preloadSrcset": "assets/images/contact-hero-consultation-768.webp 768w, assets/images/contact-hero-consultation-1280.webp 1280w, assets/images/contact-hero-consultation-1920.webp 1920w, assets/images/contact-hero-consultation-2172.webp 2172w",
+  "preloadSizes": "100vw"
+} -->
+  <section class="page-hero contact-hero">
+    <div class="hero-media">
+      <img src="{{root}}assets/images/contact-hero-consultation-1280.webp" srcset="{{root}}assets/images/contact-hero-consultation-768.webp 768w, {{root}}assets/images/contact-hero-consultation-1280.webp 1280w, {{root}}assets/images/contact-hero-consultation-1920.webp 1920w, {{root}}assets/images/contact-hero-consultation-2172.webp 2172w" sizes="100vw" alt="Construction professionals discussing solar project plans together" width="2172" height="724" fetchpriority="high" decoding="async">
+    </div>
+    <div class="container">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="{{root}}index.html">Home</a></li><li><span aria-current="page">Contact Us</span></li></ol></nav>
+        <p class="eyebrow">Let's Connect</p>
+        <h1>Your Project. <span class="text-soft-green">Our Shared Ambition.</span></h1>
+        <p>Connect with N Global Renewable Ltd to discuss your upcoming utility-scale solar construction requirements.</p>
+      </div>
+    </div>
+    <span class="image-note">Illustrative image</span>
+  </section>
+
+  <section class="contact-summary" aria-label="Contact information">
+    <div class="container contact-summary-grid">
+      <article class="contact-summary-item">{{icon:phone}}<div><h2>Speak to Our Team</h2><p><a href="{{phoneHref}}">{{phone}}</a></p><p><a class="contact-summary-email" href="{{emailHref}}">{{icon:mail}}{{email}}</a></p></div></article>
+      <article class="contact-summary-item">{{icon:pin}}<div><h2>Company Location</h2><p>Harlow, Essex<br>United Kingdom</p><a class="link-arrow" href="#location">View Our Location {{icon:arrow}}</a></div></article>
+      <article class="contact-summary-item">{{icon:handshake}}<div><h2>Project Enquiries</h2><p>Discuss your upcoming solar construction requirements.</p><a class="link-arrow" href="#enquiry">Make an Enquiry {{icon:arrow}}</a></div></article>
+    </div>
+  </section>
+
+  <section class="contact-centre section--alt" id="enquiry" aria-labelledby="enquiry-heading">
+    <div class="container">
+      <div class="section-head section-head--left">
+        <p class="eyebrow">Let's Talk</p>
+        <h2 id="enquiry-heading">How Can We Support Your Project?</h2>
+        <p>Choose the option that suits you, or call our team directly.</p>
+      </div>
+      <div class="contact-centre-layout">
+        <div class="form-card contact-form-card">
+          <div class="contact-tabs" role="tablist" aria-label="Enquiry type">
+            <button type="button" role="tab" id="tab-project" aria-controls="project-panel" aria-selected="true" tabindex="0">Project Enquiry</button>
+            <button type="button" role="tab" id="tab-callback" aria-controls="callback-panel" aria-selected="false" tabindex="-1">Request a Callback</button>
+          </div>
+          <p class="contact-availability" role="status" data-availability>Online submission is unavailable. Please call {{phone}}.</p>
+          <noscript><p class="contact-noscript">Online forms require JavaScript. Please call {{phone}} to discuss your project.</p></noscript>
+          <div role="tabpanel" id="project-panel" aria-labelledby="tab-project">
+            <h2>Tell Us About Your Project</h2>
+            <p class="hint">Fields marked * are required.</p>
+            <form id="enquiry-form" data-enquiry-form data-endpoint="{{formEndpoint}}" data-enabled="{{formEnabled}}" data-phone="{{phone}}" data-success="Your enquiry has been received. Thank you for contacting us." novalidate>
+              <input type="hidden" name="formType" value="project-enquiry">
+              <fieldset class="contact-form-fields" disabled>
+                <ol class="contact-progress" aria-label="Project enquiry progress">
+                  <li aria-current="step"><span>01</span> Your Details</li><li><span>02</span> Project Requirements</li><li><span>03</span> Review &amp; Submit</li>
+                </ol>
+                <section class="contact-step" data-step="0" aria-labelledby="step-details-heading">
+                <h3 id="step-details-heading" tabindex="-1">Your Details</h3><div class="form-grid">
+                  <div class="field full"><label for="enquiryCategory">Enquiry category</label><select id="enquiryCategory" name="enquiryCategory"><option value="project">Project Enquiry</option><option value="partnership">Partnership Enquiry</option><option value="epc">EPC &amp; Principal Contractors</option><option value="developer">Renewable Energy Developers</option><option value="specialist">Specialist Construction Partners</option></select></div>
+                  <div class="field"><label for="fullName">Full name <span class="req">*</span></label><input type="text" id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error"><p class="error" id="fullName-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="company">Company name <span class="req">*</span></label><input type="text" id="company" name="company" autocomplete="organization" required aria-describedby="company-error"><p class="error" id="company-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="jobTitle">Job title (optional)</label><input type="text" id="jobTitle" name="jobTitle" autocomplete="organization-title"></div>
+                  <div class="field"><label for="email">Business email address <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error"><p class="error" id="email-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="phone">Telephone number <span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" required aria-describedby="phone-error"><p class="error" id="phone-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="organisationType">Organisation type (optional)</label><select id="organisationType" name="organisationType"><option value="">Please select</option><option>EPC Contractor</option><option>Renewable Energy Developer</option><option>Principal Contractor</option><option>Construction Contractor</option><option>Infrastructure Contractor</option><option>Project Management Organisation</option><option>Other</option></select></div>
+                  <div class="field" id="organisation-other-field" hidden><label for="organisationOther">Please specify organisation type <span class="req">*</span></label><input type="text" id="organisationOther" name="organisationOther" disabled aria-describedby="organisationOther-error"><p class="error" id="organisationOther-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="contactMethod">Preferred contact method (optional)</label><select id="contactMethod" name="contactMethod"><option value="">Please select</option><option>Telephone</option><option>Email</option></select></div>
+                </div><div class="form-actions"><button class="btn btn--primary" type="button" data-next>Continue {{icon:arrow}}</button></div></section>
+                <section class="contact-step" data-step="1" aria-labelledby="step-project-heading" hidden>
+                <h3 id="step-project-heading" tabindex="-1">Project Requirements</h3><div class="form-grid">
+                  <div class="field"><label for="projectLocation">Project location <span class="req" data-location-required>*</span></label><input type="text" id="projectLocation" name="projectLocation" required aria-describedby="projectLocation-hint projectLocation-error"><span class="hint" id="projectLocation-hint">Town, county or region</span><p class="error" id="projectLocation-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="capacity">Project capacity in MW/MWp (optional)</label><input type="text" id="capacity" name="capacity" inputmode="decimal" aria-describedby="capacity-error"><p class="error" id="capacity-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                </div>
+                  <div class="field" data-services-field>
+                    <fieldset class="field" aria-describedby="services-hint services-error"><legend>Services required <span class="req" data-services-required>*</span> <span class="hint" id="services-hint">Select all that apply.</span></legend>
+                      <div class="checkbox-grid">
+                        <label class="check-option"><input type="checkbox" name="services" value="Solar Farm Surveying, Setting-Out &amp; Flag Staking">Solar Farm Surveying, Setting-Out &amp; Flag Staking</label>
+                        <label class="check-option"><input type="checkbox" name="services" value="Solar Piling &amp; Foundation Installation">Solar Piling &amp; Foundation Installation</label>
+                        <label class="check-option"><input type="checkbox" name="services" value="Civil Engineering &amp; Groundworks">Civil Engineering &amp; Groundworks</label>
+                        <label class="check-option"><input type="checkbox" name="services" value="Solar Mechanical Installation">Solar Mechanical Installation</label>
+                        <label class="check-option"><input type="checkbox" name="services" value="LV &amp; MV Electrical Installation">LV &amp; MV Electrical Installation</label>
+                        <label class="check-option"><input type="checkbox" name="services" value="Not yet confirmed">Not yet confirmed</label>
+                      </div>
+                    </fieldset><p class="error" id="services-error">{{icon:alert}}<span class="error-text"></span></p>
+                  </div>
+                <details class="contact-additional"><summary>Additional Project Information</summary><div class="form-grid">
+                  <div class="field"><label for="projectName">Project name (optional)</label><input type="text" id="projectName" name="projectName"></div>
+                  <div class="field"><label for="projectReference">Project or tender reference (optional)</label><input type="text" id="projectReference" name="projectReference"></div>
+                  <div class="field"><label for="startDate">Estimated project start date (optional)</label><input type="date" id="startDate" name="startDate" aria-describedby="startDate-error"><p class="error" id="startDate-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="projectStage">Project stage (optional)</label><select id="projectStage" name="projectStage"><option value="">Please select</option><option>Early planning</option><option>Tendering</option><option>Pre-construction</option><option>Construction underway</option><option>Not yet confirmed</option></select></div>
+                </div></details>
+                <div class="form-actions"><button class="btn btn--outline" type="button" data-back>Back</button><button class="btn btn--primary" type="button" data-next>Continue {{icon:arrow}}</button></div></section>
+                <section class="contact-step" data-step="2" aria-labelledby="step-review-heading" hidden>
+                <h3 id="step-review-heading" tabindex="-1">Review &amp; Submit</h3>
+                <div class="contact-review"><div class="contact-review-heading"><h4>Your Details</h4><button type="button" data-edit="0">Edit</button></div><dl data-review-details></dl><div class="contact-review-heading"><h4>Project Requirements</h4><button type="button" data-edit="1">Edit</button></div><dl data-review-project></dl></div>
+                <div class="field"><label for="description">Project or partnership description <span class="req">*</span></label><textarea id="description" name="description" rows="4" required aria-describedby="description-hint description-error"></textarea><span class="hint" id="description-hint">Include the scope and any relevant project or collaboration details.</span><p class="error" id="description-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                <div class="visually-hidden" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                <div class="field"><label class="privacy-check" for="privacy"><input type="checkbox" id="privacy" name="privacy" value="accepted" required aria-describedby="privacy-error"><span>I have read the <a href="{{root}}privacy-policy.html">Privacy Policy</a> and understand how my information will be used. <span class="req">*</span></span></label><p class="error" id="privacy-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                <div class="form-actions"><button class="btn btn--outline" type="button" data-back>Back</button><button class="btn btn--primary" type="submit">Submit Enquiry {{icon:arrow}}</button></div></section>
+              </fieldset>
+              <div class="form-result" role="status" aria-live="polite">{{icon:info}}<p class="form-result-text"></p></div>
+            </form>
+          </div>
+          <div role="tabpanel" id="callback-panel" aria-labelledby="tab-callback" hidden>
+            <h2>Request a Callback</h2>
+            <p class="hint">Fields marked * are required.</p>
+            <form id="callback-form" data-enquiry-form data-endpoint="{{formEndpoint}}" data-enabled="{{formEnabled}}" data-phone="{{phone}}" data-success="Your callback request has been received. Thank you for contacting us." novalidate>
+              <input type="hidden" name="formType" value="call-back">
+              <fieldset class="contact-form-fields" disabled>
+                <div class="form-grid">
+                  <div class="field"><label for="cb-fullName">Full name <span class="req">*</span></label><input type="text" id="cb-fullName" name="fullName" autocomplete="name" required aria-describedby="cb-fullName-error"><p class="error" id="cb-fullName-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="cb-phone">Telephone number <span class="req">*</span></label><input type="tel" id="cb-phone" name="phone" autocomplete="tel" required aria-describedby="cb-phone-error"><p class="error" id="cb-phone-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="cb-bestTime">Preferred callback time <span class="req">*</span></label><select id="cb-bestTime" name="bestTime" required aria-describedby="cb-bestTime-error"><option value="">Please select</option><option>Morning</option><option>Afternoon</option><option>Any convenient time</option></select><p class="error" id="cb-bestTime-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field"><label for="cb-company">Company name (optional)</label><input type="text" id="cb-company" name="company" autocomplete="organization"></div>
+                  <div class="field"><label for="cb-email">Email address (optional)</label><input type="email" id="cb-email" name="email" autocomplete="email" aria-describedby="cb-email-error"><p class="error" id="cb-email-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                  <div class="field full"><label for="cb-description">Brief enquiry description (optional)</label><textarea id="cb-description" name="callbackDescription" rows="3"></textarea></div>
+                  <div class="visually-hidden" aria-hidden="true"><label for="cb-website">Leave this field empty</label><input id="cb-website" name="website" tabindex="-1" autocomplete="off"></div>
+                  <div class="field full"><label class="privacy-check" for="cb-privacy"><input type="checkbox" id="cb-privacy" name="privacy" value="accepted" required aria-describedby="cb-privacy-error"><span>I have read the <a href="{{root}}privacy-policy.html">Privacy Policy</a>. <span class="req">*</span></span></label><p class="error" id="cb-privacy-error">{{icon:alert}}<span class="error-text"></span></p></div>
+                </div>
+                <div class="form-actions"><button class="btn btn--primary" type="submit">Request a Callback {{icon:arrow}}</button></div>
+              </fieldset>
+              <div class="form-result" role="status" aria-live="polite">{{icon:info}}<p class="form-result-text"></p></div>
+            </form>
+          </div>
+        </div>
+        <aside class="contact-support">
+          <div class="contact-support-photo"><img src="{{root}}assets/images/about-industry-partnerships-768.webp" srcset="{{root}}assets/images/about-industry-partnerships-768.webp 768w, {{root}}assets/images/about-industry-partnerships.webp 1024w" sizes="(max-width: 900px) 100vw, 35vw" alt="Construction professionals discussing solar project plans together" width="1024" height="768" loading="lazy" decoding="async"><span class="media-caption">Illustrative image</span></div>
+          <h2>Working Together for Renewable Energy</h2>
+          <ul class="contact-support-list">
+            <li>{{icon:check}}<span>UK-wide solar construction focus.</span></li>
+            <li>{{icon:check}}<span>Coordinated specialist construction support.</span></li>
+            <li>{{icon:check}}<span>Safety and quality-led approach.</span></li>
+          </ul>
+          <div class="contact-direct"><h3>Prefer to speak directly?</h3><a href="{{phoneHref}}">{{icon:phone}} {{phone}}</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-location" id="location" aria-labelledby="location-heading">
+    <div class="container contact-location-inner">
+      <div><p class="eyebrow">Our Location</p><h2 id="location-heading">Company Contact Address</h2><address>N Global Renewable Ltd<br>{{address}}<br>United Kingdom</address></div>
+      <div class="contact-map"><p>{{icon:pin}}<span>View the company contact address on Google Maps. Maps are opened only when you choose a link.</span></p><div class="btn-row">
+        <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=AACSL+Accountants+House%2C+Unit+9%2C+Astra+Centre%2C+Edinburgh+Way%2C+Harlow%2C+Essex+CM20+2BN%2C+United+Kingdom" target="_blank" rel="noopener noreferrer">View on Map {{icon:external}}<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <a class="btn btn--navy" href="https://www.google.com/maps/dir/?api=1&amp;destination=AACSL+Accountants+House%2C+Unit+9%2C+Astra+Centre%2C+Edinburgh+Way%2C+Harlow%2C+Essex+CM20+2BN%2C+United+Kingdom" target="_blank" rel="noopener noreferrer">Get Directions {{icon:external}}<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div></div>
+    </div>
+  </section>
+  <section class="contact-closing" aria-labelledby="contact-closing-heading">
+    <div class="container contact-closing-inner"><div><h2 id="contact-closing-heading">Building the Future Together.</h2><p>Let's start a conversation about your next renewable energy construction project.</p></div><a class="btn btn--primary" href="{{phoneHref}}">{{icon:phone}} Call {{phone}}</a></div>
+  </section>

@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Development tool only (not deployed). Serve the repository root and open /dev/mobile-preview.html -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mobile preview — N Global Renewable Ltd</title>
+  <link rel="stylesheet" href="mobile-preview.css">
+  <script src="mobile-preview.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <strong>Mobile preview</strong>
+    <label>Page
+      <select id="page">
+        <option value="index.html">Home</option>
+        <option value="about.html">About Us</option>
+        <option value="services.html">Our Services</option>
+        <option value="services/surveying-setting-out.html">Service: Surveying &amp; Setting-Out</option>
+        <option value="services/solar-piling.html">Service: Solar Piling (core)</option>
+        <option value="services/civil-groundworks.html">Service: Civil &amp; Groundworks</option>
+        <option value="services/mechanical-installation.html">Service: Mechanical Installation</option>
+        <option value="services/electrical-installation.html">Service: Electrical Installation</option>
+        <option value="health-safety-quality.html">Health, Safety &amp; Quality</option>
+        <option value="projects.html">Projects</option>
+        <option value="contact.html">Contact Us</option>
+        <option value="privacy-policy.html">Privacy Policy</option>
+        <option value="terms-of-use.html">Terms of Use</option>
+      </select>
+    </label>
+    <button type="button" id="reload">Reload</button>
+    <span class="tip">Each frame is a live, scrollable page — try the ☰ menu and the enquiry form.</span>
+  </header>
+  <main class="devices">
+    <figure><div class="phone" style="--w:360px;--h:740px"><iframe title="Small phone 360px" data-frame></iframe></div><figcaption>Small phone · 360 × 740</figcaption></figure>
+    <figure><div class="phone" style="--w:390px;--h:844px"><iframe title="iPhone 390px" data-frame></iframe></div><figcaption>iPhone 14/15 · 390 × 844</figcaption></figure>
+    <figure><div class="phone" style="--w:430px;--h:932px"><iframe title="Large phone 430px" data-frame></iframe></div><figcaption>Large phone · 430 × 932</figcaption></figure>
+    <figure><div class="phone tablet" style="--w:768px;--h:1024px"><iframe title="Tablet 768px" data-frame></iframe></div><figcaption>Tablet · 768 × 1024</figcaption></figure>
+  </main>
+</body>
+</html>

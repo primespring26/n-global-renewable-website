@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+
+# Build / tooling
+_site/
+node_modules/
+__pycache__/
+*.log
+
+# Secrets and local configuration — never commit
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+.claude/settings.local.json

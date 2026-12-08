@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Example Solar Farm (replace with real project)",
+    "location": "County, United Kingdom",
+    "capacity": "00 MWp",
+    "status": "In progress",
+    "scope": "Short description of the construction scope delivered.",
+    "services": ["Surveying & Setting-Out", "Piling & Foundations"],
+    "image": "assets/images/projects/example-project.jpg",
+    "imageAlt": "Description of the project photograph"
+  }
+]

@@ -1,0 +1,12 @@
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #1b2430; color: #e8edf3; }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px 20px; background: #0b254b; border-bottom: 3px solid #009c3b; }
+.bar select, .bar button { font: inherit; padding: 6px 10px; border-radius: 6px; border: 0; }
+.bar button { background: #00852f; color: #fff; cursor: pointer; font-weight: 600; }
+.tip { opacity: .75; font-size: .9rem; }
+.devices { display: flex; gap: 36px; align-items: flex-start; padding: 28px 20px 60px; overflow-x: auto; }
+figure { margin: 0; flex: none; text-align: center; }
+figcaption { margin-top: 12px; font-size: .9rem; opacity: .8; }
+.phone { width: var(--w); height: var(--h); padding: 14px; border-radius: 44px; background: #0d0f12; box-shadow: 0 0 0 2px #3a4450, 0 20px 50px rgba(0, 0, 0, .5); }
+.phone.tablet { border-radius: 28px; }
+.phone iframe { width: var(--w); height: var(--h); border: 0; border-radius: 32px; background: #fff; display: block; }
+.phone.tablet iframe { border-radius: 16px; }
