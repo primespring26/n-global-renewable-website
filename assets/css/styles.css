@@ -1402,7 +1402,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   .contact-progress li { font-size: .72rem; }
   .contact-form-card .form-actions { display: block; }
   .contact-form-card .form-actions .btn { width: 100%; min-width: 0; }
-  .service-detail-hero .hero-media img { max-height: 220px; }
   .scope-list li { min-width: 0; overflow-wrap: anywhere; }
   .scope-list li span { min-width: 0; }
 }
