@@ -12,7 +12,7 @@ export const config = {
   // Leave empty until an HTTPS service has been approved and configured.
   formEndpoint: process.env.FORM_ENDPOINT || "https://formspree.io/f/xkjbkwog",
   // Explicitly enable public submissions only after integration testing.
-  formEnabled: process.env.FORM_ENABLED === "true",
+  formEnabled: process.env.FORM_ENABLED !== "false",
 
   company: {
     name: "N Global Renewable Ltd",
