@@ -33,9 +33,8 @@ jobs:
       - name: Build pages
         run: node scripts/build.mjs
         env:
-          # Canonical URLs, sitemap and 404 paths follow the actual Pages URL
-          # (project URL now, custom domain later).
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # The public custom domain is canonical, while GitHub Pages remains the origin.
+          SITE_URL: https://nglobalrenewableltd.co.uk/
           # Optional: set a repository variable FORM_ENDPOINT once an approved
           # form service has been configured. Leave unset to keep the form inactive.
           FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}

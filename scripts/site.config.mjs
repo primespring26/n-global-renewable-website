@@ -6,7 +6,7 @@ export const config = {
   // Public base URL of the site, with trailing slash. Used for canonical links,
   // Open Graph tags, structured data and sitemap.xml.
   // When a custom domain is configured, set this to e.g. "https://www.example.co.uk/".
-  siteUrl: process.env.SITE_URL || "https://primespring26.github.io/n-global-renewable-website/",
+  siteUrl: process.env.SITE_URL || "https://nglobalrenewableltd.co.uk/",
 
   // Approved form service / backend API endpoint for the project enquiry form.
   // Leave empty until an HTTPS service has been approved and configured.

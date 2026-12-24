@@ -61,12 +61,13 @@ function logo(r, cls, sizes) {
 function header(r, meta) {
   const cur = (key) => (meta.nav === key ? ' aria-current="page"' : "");
   const svcCurrent = meta.nav === "services" ? " is-current" : "";
+  const homeHref = BASE_PATH === "/" ? "/" : r + "index.html";
   const items = services.map((s) => `
               <li><a href="${r}services/${s.slug}.html"${meta.slug === s.slug ? ' aria-current="page"' : ""}><span class="dd-icon">${icon(s.icon)}</span><span>${esc(s.title)}<small>${esc(s.dropdown)}</small></span></a></li>`).join("");
   return `<a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="${r}index.html" aria-label="N Global Renewable Ltd — home">
+      <a class="brand" href="${homeHref}" aria-label="N Global Renewable Ltd — home">
         ${logo(r, "brand-logo", "(max-width: 480px) 180px, (max-width: 1240px) 230px, 275px")}
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
@@ -74,7 +75,7 @@ function header(r, meta) {
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main">
         <ul class="nav-list">
-          <li><a class="nav-link" href="${r}index.html"${cur("home")}>Home</a></li>
+          <li><a class="nav-link" href="${homeHref}"${cur("home")}>Home</a></li>
           <li><a class="nav-link" href="${r}about.html"${cur("about")}>About Us</a></li>
           <li class="has-dropdown">
             <button class="nav-dropdown-toggle${svcCurrent}" type="button" aria-expanded="false" aria-controls="services-menu">Our Services ${icon("chevron")}</button>
@@ -110,6 +111,7 @@ function cta(r) {
 
 function footer(r) {
   const svc = services.map((s) => `<li><a href="${r}services/${s.slug}.html">${esc(s.short)}</a></li>`).join("\n            ");
+  const homeHref = BASE_PATH === "/" ? "/" : r + "index.html";
   const social = C.social.length
     ? `<ul class="footer-social" aria-label="Social media">${C.social.map((s) => `<li><a href="${esc(s.url)}" rel="noopener" target="_blank">${esc(s.name)}</a></li>`).join("")}</ul>`
     : "<!-- Verified social media links (e.g. LinkedIn) can be added in scripts/site.config.mjs -->";
@@ -117,7 +119,7 @@ function footer(r) {
     <div class="container">
       <div class="footer-top">
         <div>
-          <a class="footer-logo" href="${r}index.html" aria-label="N Global Renewable Ltd — home">
+          <a class="footer-logo" href="${homeHref}" aria-label="N Global Renewable Ltd — home">
             ${logo(r, "", "260px")}
           </a>
           <p class="footer-motto">Building the Future of <span>Sustainable Energy</span></p>
@@ -127,7 +129,7 @@ function footer(r) {
         <nav aria-label="Quick links">
           <h2>Quick Links</h2>
           <ul>
-            <li><a href="${r}index.html">Home</a></li>
+            <li><a href="${homeHref}">Home</a></li>
             <li><a href="${r}about.html">About Us</a></li>
             <li><a href="${r}services.html">Our Services</a></li>
             <li><a href="${r}health-safety-quality.html">Health, Safety &amp; Quality</a></li>
@@ -359,7 +361,8 @@ function deliveryTimeline(r) {
 }
 
 function servicePage(s, i) {
-  const r = "../";
+  const r = BASE_PATH === "/" ? "/" : "../";
+  const homeHref = BASE_PATH === "/" ? "/" : r + "index.html";
   const prev = services[(i - 1 + services.length) % services.length];
   const next = services[(i + 1) % services.length];
   const meta = {
@@ -396,7 +399,7 @@ function servicePage(s, i) {
       <div class="page-hero-inner">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
-            <li><a href="${r}index.html">Home</a></li>
+            <li><a href="${homeHref}">Home</a></li>
             <li><a href="${r}services.html">Our Services</a></li>
             <li><span aria-current="page">${esc(s.short)}</span></li>
           </ol>
@@ -418,7 +421,7 @@ function servicePage(s, i) {
         </figure>
 
         <div class="service-block reveal">
-          <h2>${esc(s.tagline)}</h2>
+          <h2>What the work includes</h2>
           <p>${esc(s.why)}</p>
         </div>
 
@@ -467,7 +470,7 @@ function servicePage(s, i) {
       <div class="section-head reveal">
         <p class="eyebrow">Related Services</p>
         <h2 id="related-heading">Coordinated Across Construction Disciplines</h2>
-        <p>${esc(s.short)} works closely alongside these related services on utility-scale solar projects.</p>
+        <p>Explore related services for utility-scale solar projects.</p>
       </div>
       <div class="service-grid service-grid--related reveal-stagger">${serviceCards(r, related)}
       </div>
@@ -483,9 +486,11 @@ function servicePage(s, i) {
 function render({ meta, body, path }) {
   const depth = path.split("/").length - 1;
   // 404.html is served from arbitrary URLs, so it uses absolute paths.
-  const r = meta.absolutePaths ? BASE_PATH : "../".repeat(depth);
+  const r = BASE_PATH === "/" ? "/" : (meta.absolutePaths ? BASE_PATH : "../".repeat(depth));
+  const homeHref = BASE_PATH === "/" ? "/" : r + "index.html";
   let html = body
     .replaceAll("{{root}}", r)
+    .replaceAll("{{homeHref}}", homeHref)
     .replaceAll("{{phone}}", C.phoneDisplay)
     .replaceAll("{{phoneHref}}", C.phoneHref)
     .replaceAll("{{email}}", C.email)
