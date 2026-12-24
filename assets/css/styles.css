@@ -1279,6 +1279,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media { position: relative; inset: auto; z-index: auto; order: 1; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media img {
     display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+    max-height: 240px;
   }
   .hseq-hero .hero-media img { object-position: center 20%; }
   .partnerships-hero .hero-media img { object-position: center 22%; }
@@ -1344,10 +1345,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 
 @media (min-width: 601px) and (max-width: 760px) {
-  :is(.hseq-hero, .partnerships-hero, .contact-hero) { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(260px, .92fr); min-height: 420px; }
+  :is(.hseq-hero, .partnerships-hero, .contact-hero) { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(260px, .92fr); min-height: 360px; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero)::before { display: none; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) > .container { order: 0; width: 100%; align-self: center; padding-right: 8px; }
-  :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media { position: relative; inset: auto; order: 1; height: 420px; }
+  :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media { position: relative; inset: auto; order: 1; height: 360px; max-height: 360px; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .hero-media img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
   :is(.hseq-hero, .partnerships-hero, .contact-hero) .page-hero-inner { min-height: 0; padding: 32px 0; }
   .contact-quick { display: flex; }
@@ -1378,6 +1379,10 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 }
 
 @media (max-width: 480px) {
+  .service-detail-hero .breadcrumb { margin-bottom: 8px; }
+  .service-detail-hero .breadcrumb ol { gap: 4px; font-size: .72rem; line-height: 1.35; }
+  .service-detail-hero .eyebrow { margin-bottom: 8px; }
+  .service-detail-hero .tagline { display: none; }
   .contact-quick { gap: 4px 10px; padding-inline: 20px; }
   .contact-quick a { font-size: .9rem; }
   .contact-form-card { padding: 16px; }

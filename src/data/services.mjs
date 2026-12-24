@@ -144,7 +144,7 @@ export const services = [
     dropdown: "Cabling, terminations and testing support",
     workflow: "Cabling, terminations and connections via authorised specialists.",
     intro: "Low voltage (LV) and medium voltage (MV) electrical installation support is coordinated through competent and appropriately authorised specialist subcontractors.",
-    why: "Low voltage (LV) and medium voltage (MV) electrical works demand competence, authorisation and rigorous safety control. We aim to coordinate specialist electrical subcontractors within the wider construction programme so that cable installation, terminations and testing support are delivered safely and documented clearly.",
+    why: "LV and MV electrical works demand competence, authorisation and rigorous safety control. We aim to coordinate specialist electrical subcontractors within the wider construction programme so that cable installation, terminations and testing support are delivered safely and documented clearly.",
     listHeading: "Through competent and appropriately authorised specialist electrical subcontractors, our planned services include:",
     scope: [
       "LV and MV cable laying and pulling.",
