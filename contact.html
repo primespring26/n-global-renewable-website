@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Us | Discuss Your Solar Construction Project | N Global Renewable Ltd</title>
   <meta name="description" content="Discuss your utility-scale solar construction project with N Global Renewable Ltd. Call 07708 548590 or email info@nglobalrenewableltd.co.uk.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'none'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#0B254B">
   <meta name="format-detection" content="telephone=no">
@@ -121,8 +121,10 @@
           <div role="tabpanel" id="project-panel" aria-labelledby="tab-project">
             <h2>Tell Us About Your Project</h2>
             <p class="hint">Fields marked * are required.</p>
-            <form id="enquiry-form" data-enquiry-form data-endpoint="" data-enabled="false" data-phone="07708 548590" data-success="Your enquiry has been received. Thank you for contacting us." novalidate>
+            <form id="enquiry-form" data-enquiry-form data-endpoint="https://formspree.io/f/xkjbkwog" data-enabled="false" data-phone="07708 548590" data-success="Your enquiry has been received. Thank you for contacting us." novalidate>
               <input type="hidden" name="formType" value="project-enquiry">
+              <input type="hidden" name="_subject" value="New N Global Renewable project enquiry">
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
               <fieldset class="contact-form-fields" disabled>
                 <ol class="contact-progress" aria-label="Project enquiry progress">
                   <li aria-current="step"><span>01</span> Your Details</li><li><span>02</span> Project Requirements</li><li><span>03</span> Review &amp; Submit</li>
@@ -177,8 +179,10 @@
           <div role="tabpanel" id="callback-panel" aria-labelledby="tab-callback" hidden>
             <h2>Request a Callback</h2>
             <p class="hint">Fields marked * are required.</p>
-            <form id="callback-form" data-enquiry-form data-endpoint="" data-enabled="false" data-phone="07708 548590" data-success="Your callback request has been received. Thank you for contacting us." novalidate>
+            <form id="callback-form" data-enquiry-form data-endpoint="https://formspree.io/f/xkjbkwog" data-enabled="false" data-phone="07708 548590" data-success="Your callback request has been received. Thank you for contacting us." novalidate>
               <input type="hidden" name="formType" value="call-back">
+              <input type="hidden" name="_subject" value="New N Global Renewable callback request">
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
               <fieldset class="contact-form-fields" disabled>
                 <div class="form-grid">
                   <div class="field"><label for="cb-fullName">Full name <span class="req">*</span></label><input type="text" id="cb-fullName" name="fullName" autocomplete="name" required aria-describedby="cb-fullName-error"><p class="error" id="cb-fullName-error"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19z"/><path d="M12 10v4.5M12 17v.5"/></svg><span class="error-text"></span></p></div>

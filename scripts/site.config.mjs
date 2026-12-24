@@ -10,7 +10,7 @@ export const config = {
 
   // Approved form service / backend API endpoint for the project enquiry form.
   // Leave empty until an HTTPS service has been approved and configured.
-  formEndpoint: process.env.FORM_ENDPOINT || "",
+  formEndpoint: process.env.FORM_ENDPOINT || "https://formspree.io/f/xkjbkwog",
   // Explicitly enable public submissions only after integration testing.
   formEnabled: process.env.FORM_ENABLED === "true",
 

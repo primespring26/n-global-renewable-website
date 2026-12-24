@@ -266,7 +266,7 @@
           return response.json();
         })
         .then(function (data) {
-          if (!data || data.success !== true) throw new Error("Submission was not confirmed by the endpoint.");
+          if (!data || (data.success !== true && data.ok !== true)) throw new Error("Submission was not confirmed by the endpoint.");
           form.reset();
           updateOther();
           updateEnquiryCategory();

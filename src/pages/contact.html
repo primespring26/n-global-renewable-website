@@ -60,6 +60,8 @@
             <p class="hint">Fields marked * are required.</p>
             <form id="enquiry-form" data-enquiry-form data-endpoint="{{formEndpoint}}" data-enabled="{{formEnabled}}" data-phone="{{phone}}" data-success="Your enquiry has been received. Thank you for contacting us." novalidate>
               <input type="hidden" name="formType" value="project-enquiry">
+              <input type="hidden" name="_subject" value="New N Global Renewable project enquiry">
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
               <fieldset class="contact-form-fields" disabled>
                 <ol class="contact-progress" aria-label="Project enquiry progress">
                   <li aria-current="step"><span>01</span> Your Details</li><li><span>02</span> Project Requirements</li><li><span>03</span> Review &amp; Submit</li>
@@ -116,6 +118,8 @@
             <p class="hint">Fields marked * are required.</p>
             <form id="callback-form" data-enquiry-form data-endpoint="{{formEndpoint}}" data-enabled="{{formEnabled}}" data-phone="{{phone}}" data-success="Your callback request has been received. Thank you for contacting us." novalidate>
               <input type="hidden" name="formType" value="call-back">
+              <input type="hidden" name="_subject" value="New N Global Renewable callback request">
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
               <fieldset class="contact-form-fields" disabled>
                 <div class="form-grid">
                   <div class="field"><label for="cb-fullName">Full name <span class="req">*</span></label><input type="text" id="cb-fullName" name="fullName" autocomplete="name" required aria-describedby="cb-fullName-error"><p class="error" id="cb-fullName-error">{{icon:alert}}<span class="error-text"></span></p></div>
