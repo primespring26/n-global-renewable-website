@@ -499,7 +499,9 @@ function render({ meta, body, path }) {
     .replaceAll("{{formEnabled}}", String(config.formEnabled))
     .replaceAll("{{serviceCards}}", path === "index.html"
       ? serviceCards(r, [services.find((s) => s.slug === "solar-piling"), ...services.filter((s) => s.slug !== "solar-piling")], "h3", true)
-      : serviceCards(r))
+      : path === "services.html"
+        ? serviceCards(r, [services.find((s) => s.slug === "solar-piling"), ...services.filter((s) => s.slug !== "solar-piling")])
+        : serviceCards(r))
     .replaceAll("{{servicesCta}}", servicesCta(r))
     .replaceAll("{{workflow}}", workflow(r))
     .replaceAll("{{deliveryTimeline}}", deliveryTimeline(r))
