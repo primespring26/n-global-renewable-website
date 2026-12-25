@@ -274,7 +274,7 @@ function servicePhoto(r, s, { alt = s.imageAlt, sizes = "(max-width: 640px) 100v
   return `<img${cls ? ` class="${cls}"` : ""} src="${base}-768.webp" srcset="${base}-768.webp 768w, ${base}.webp 1536w" sizes="${sizes}" alt="${esc(alt)}" width="1536" height="1024"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`;
 }
 
-function serviceCards(r, list = services, headingLevel = "h3") {
+function serviceCards(r, list = services, headingLevel = "h3", homepage = false) {
   return list.map((s) => `
         <article class="service-card${s.core ? " service-card--core" : ""}">
           <div class="card-media">
@@ -285,7 +285,7 @@ function serviceCards(r, list = services, headingLevel = "h3") {
           <div class="card-body">
             <p class="card-category">${esc(s.category)}</p>
             <${headingLevel}><a href="${r}services/${s.slug}.html">${esc(s.title)}</a></${headingLevel}>
-            <p>${esc(s.card)}</p>
+            <p>${esc(homepage && s.slug === "solar-piling" ? "We plan solar piling and foundation installation around the project programme, with precise pile positioning, alignment and verticality checks to support a timely handover to the next construction stage." : s.card)}</p>
             <span class="link-arrow" aria-hidden="true">Learn More ${icon("arrow")}</span>
           </div>
         </article>`).join("");
@@ -497,7 +497,9 @@ function render({ meta, body, path }) {
     .replaceAll("{{emailHref}}", `mailto:${C.email}`)
     .replaceAll("{{formEndpoint}}", esc(config.formEndpoint))
     .replaceAll("{{formEnabled}}", String(config.formEnabled))
-    .replaceAll("{{serviceCards}}", serviceCards(r))
+    .replaceAll("{{serviceCards}}", path === "index.html"
+      ? serviceCards(r, [services.find((s) => s.slug === "solar-piling"), ...services.filter((s) => s.slug !== "solar-piling")], "h3", true)
+      : serviceCards(r))
     .replaceAll("{{servicesCta}}", servicesCta(r))
     .replaceAll("{{workflow}}", workflow(r))
     .replaceAll("{{deliveryTimeline}}", deliveryTimeline(r))
